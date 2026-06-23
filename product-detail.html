@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly" class="logo-img"></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" class="active">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="#" class="cart-icon-link" title="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h2>Shopping Bag <span id="cartDrawerCount">0</span></h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-drawer-items" id="cartDrawerItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-drawer-total"><h3>Total</h3><span id="cartDrawerTotal">$0.00</span></div>
+      <a href="cart.html" class="btn btn-primary">View Cart & Checkout</a>
+    </div>
+  </div>
+
+  <!-- Product Detail -->
+  <section class="product-detail-section section">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="pdCategory"></span></div>
+      <div class="product-detail">
+        <div class="product-gallery animate-on-scroll">
+          <div class="gallery-main">
+            <span class="product-badge" id="pdBadge"></span>
+            <img id="pdMainImage" src="" alt="">
+          </div>
+          <div class="gallery-thumbs" id="pdGallery"></div>
+        </div>
+        <div class="product-info-detail animate-on-scroll delay-1">
+          <span class="product-cat" id="pdCategoryLabel"></span>
+          <h1 id="pdName"></h1>
+          <div class="product-rating" id="pdRating"></div>
+          <div class="product-price-large" id="pdPrice"></div>
+          <p id="pdDescription"></p>
+          <div class="product-meta">
+            <div class="meta-item"><i class="fas fa-hand-paper"></i> Handcrafted</div>
+            <div class="meta-item"><i class="fas fa-leaf"></i> Eco-Friendly</div>
+            <div class="meta-item"><i class="fas fa-tag"></i> Premium Quality</div>
+          </div>
+          <div class="qty-selector">
+            <span>Quantity:</span>
+            <div class="qty-control">
+              <button onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
+              <input type="number" id="pdQty" value="1" min="1" max="99" readonly>
+              <button onclick="changeQty(1)"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" id="addToCartBtn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+          <div class="product-extra">
+            <p><i class="fas fa-shield-alt"></i> Secure checkout · Free shipping over $50</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="product-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="tab-desc">Description</button>
+          <button class="tab-btn" data-tab="tab-details">Details</button>
+          <button class="tab-btn" data-tab="tab-shipping">Shipping</button>
+          <button class="tab-btn" data-tab="tab-reviews">Reviews</button>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel active" id="tab-desc">
+            <p>Each piece in our collection is thoughtfully handcrafted by skilled artisans using time-honored techniques passed down through generations. We take pride in bringing you products that are not only beautiful but also carry a story of tradition and passion.</p>
+            <p>The materials are carefully sourced from sustainable suppliers, ensuring that every purchase supports both the artisan and the planet.</p>
+          </div>
+          <div class="tab-panel" id="tab-details">
+            <ul>
+              <li><strong>Materials:</strong> Premium natural materials</li>
+              <li><strong>Dimensions:</strong> Vary by product</li>
+              <li><strong>Care:</strong> Hand wash recommended</li>
+              <li><strong>Origin:</strong> Handcrafted by artisans</li>
+              <li><strong>Packaging:</strong> Eco-friendly packaging</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="tab-shipping">
+            <p>We offer free standard shipping on all orders over $50. Orders are processed within 1-2 business days and typically arrive within 5-10 business days depending on your location.</p>
+            <p>International shipping is available worldwide. Customs fees may apply for orders outside the US.</p>
+          </div>
+          <div class="tab-panel" id="tab-reviews">
+            <p>This product is loved by our customers! Browse reviews on the product page for detailed feedback from verified buyers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">Related <span>Products</span></h2>
+      <p class="section-subtitle animate-on-scroll">Discover more handcrafted treasures you might love</p>
+      <div class="product-grid" id="relatedProducts"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-content animate-on-scroll">
+        <h2>Stay <span>Inspired</span></h2>
+        <p>Get artisan stories and exclusive offers in your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-group">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="images/logo.webp" alt="Stackly" class="footer-logo-img"></a>
+          <p>Celebrating handmade craftsmanship since 2024. We connect you with talented artisans from around the world.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="shop.html?category=Pottery">Pottery</a></li>
+            <li><a href="shop.html?category=Jewelry">Jewelry</a></li>
+            <li><a href="shop.html?category=Textiles">Textiles</a></li>
+            <li><a href="shop.html?category=Woodwork">Woodwork</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="contact.html#faq">FAQ</a></li>
+            <li><a href="404.html">Shipping Info</a></li>
+            <li><a href="404.html">Returns</a></li>
+            <li><a href="404.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Artisan Lane, NYC</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Stackly. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly" class="logo-img"></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" title="Login"><i class="fas fa-user"></i></a>
+        <a href="register.html" title="Register"><i class="fas fa-user-plus"></i></a>
+        <a href="#" class="cart-icon-link" title="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h2>Shopping Bag <span id="cartDrawerCount">0</span></h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-drawer-items" id="cartDrawerItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-drawer-total"><h3>Total</h3><span id="cartDrawerTotal">$0.00</span></div>
+      <a href="cart.html" class="btn btn-primary">View Cart & Checkout</a>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-bg"><img src="images/bg2.webp" alt=""></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <h1>Shopping <span>Cart</span></h1>
+      <p>Review your items and proceed to checkout</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span>Cart</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Empty State -->
+      <div class="cart-empty-state" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any handcrafted treasures yet.</p>
+        <a href="shop.html" class="btn btn-primary">Start Shopping <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Cart Content -->
+      <div class="cart-page-content" id="cartContent" style="display:none">
+        <div class="cart-table-wrapper animate-on-scroll">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cartPageItems"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-summary animate-on-scroll delay-1">
+          <h2>Order Summary</h2>
+          <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="shippingEstimate">-</span></div>
+          <div class="summary-row summary-divider"></div>
+          <div class="summary-row summary-total"><span>Total</span><span id="cartTotalAmount">$0.00</span></div>
+          <button class="btn btn-primary" id="checkoutBtn" style="width:100%;justify-content:center">Proceed to Checkout</button>
+          <a href="shop.html" class="continue-shopping"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Handmade with Love</h3><p>Every item is carefully crafted by skilled artisans.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-truck"></i></div><h3>Free Shipping</h3><p>Free worldwide shipping on orders over $50.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-undo-alt"></i></div><h3>Easy Returns</h3><p>30-day hassle-free return policy.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-lock"></i></div><h3>Secure Payment</h3><p>100% secure checkout with encryption.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="images/logo.webp" alt="Stackly" class="footer-logo-img"></a>
+          <p>Celebrating handmade craftsmanship since 2024. We connect you with talented artisans from around the world.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="shop.html?category=Pottery">Pottery</a></li>
+            <li><a href="shop.html?category=Jewelry">Jewelry</a></li>
+            <li><a href="shop.html?category=Textiles">Textiles</a></li>
+            <li><a href="shop.html?category=Woodwork">Woodwork</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="contact.html#faq">FAQ</a></li>
+            <li><a href="404.html">Shipping Info</a></li>
+            <li><a href="404.html">Returns</a></li>
+            <li><a href="404.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Artisan Lane, NYC</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Stackly. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h2>Shopping Bag <span id="cartDrawerCount">0</span></h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-drawer-items" id="cartDrawerItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-drawer-total"><h3>Total</h3><span id="cartDrawerTotal">$0.00</span></div>
+      <a href="cart.html" class="btn btn-primary">View Cart & Checkout</a>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-bg"><img src="images/hc1.webp" alt=""></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <h1>My <span>Dashboard</span></h1>
+      <p>Manage your account, view orders, and more.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>My Dashboard</span></div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="container">
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" id="userSidebar">
+          <div class="dash-sidebar-header">
+            <div class="dash-avatar"><i class="fas fa-user"></i></div>
+            <h3 id="userName">Customer</h3>
+            <p id="userEmail">user@example.com</p>
+          </div>
+          <nav class="dash-nav">
+            <a href="user-dashboard.html" class="active" data-panel="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="#" data-panel="orders"><i class="fas fa-shopping-bag"></i> My Orders</a>
+            <a href="#" data-panel="profile"><i class="fas fa-user"></i> My Profile</a>
+            <a href="#" data-panel="wishlist"><i class="fas fa-heart"></i> Wishlist</a>
+            <a href="#" data-panel="addresses"><i class="fas fa-map-marker-alt"></i> Addresses</a>
+            <a href="#" data-panel="myreviews"><i class="fas fa-star"></i> My Reviews</a>
+            <a href="#" id="logoutBtnSidebar" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </nav>
+        </aside>
+
+        <main class="dashboard-main">
+          <div class="dash-panels">
+            <div class="dash-panel active" id="panel-dashboard">
+              <div class="dash-welcome">
+                <h2>Welcome back, <span id="userDisplayName">Customer</span>!</h2>
+                <p>From your dashboard you can view your recent orders, manage your profile, and browse our latest handcrafted treasures.</p>
+              </div>
+
+              <div class="dash-stats">
+                <div class="dash-stat-card">
+                  <div class="dash-stat-icon primary"><i class="fas fa-shopping-bag"></i></div>
+                  <div class="dash-stat-info">
+                    <h4>3</h4>
+                    <p>Total Orders</p>
+                  </div>
+                </div>
+                <div class="dash-stat-card">
+                  <div class="dash-stat-icon success"><i class="fas fa-check-circle"></i></div>
+                  <div class="dash-stat-info">
+                    <h4>2</h4>
+                    <p>Delivered</p>
+                  </div>
+                </div>
+                <div class="dash-stat-card">
+                  <div class="dash-stat-icon warning"><i class="fas fa-heart"></i></div>
+                  <div class="dash-stat-info">
+                    <h4>5</h4>
+                    <p>Wishlist Items</p>
+                  </div>
+                </div>
+                <div class="dash-stat-card">
+                  <div class="dash-stat-icon info"><i class="fas fa-star"></i></div>
+                  <div class="dash-stat-info">
+                    <h4>4</h4>
+                    <p>Reviews</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card">
+                <div class="dash-card-header">
+                  <h3>Recent Orders</h3>
+                  <a href="#" onclick="document.querySelector('[data-panel=orders]').click(); return false;">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="dash-empty">
+                  <i class="fas fa-shopping-bag"></i>
+                  <p>No orders yet. Start shopping to see your orders here!</p>
+                  <a href="shop.html" class="btn btn-primary mt-40" style="margin-top:16px">Browse Products</a>
+                </div>
+              </div>
+
+              <div class="dash-card">
+                <div class="dash-card-header">
+                  <h3>Account Details</h3>
+                  <a href="#" onclick="document.querySelector('[data-panel=profile]').click(); return false;">Edit Profile</a>
+                </div>
+                <div class="dash-profile-info">
+                  <div class="dash-profile-field">
+                    <label>Full Name</label>
+                    <p id="profileName">Customer</p>
+                  </div>
+                  <div class="dash-profile-field">
+                    <label>Email Address</label>
+                    <p id="profileEmail">user@example.com</p>
+                  </div>
+                  <div class="dash-profile-field">
+                    <label>Member Since</label>
+                    <p>June 2026</p>
+                  </div>
+                  <div class="dash-profile-field">
+                    <label>Account Type</label>
+                    <p>Standard</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card">
+                <div class="dash-card-header">
+                  <h3>Quick Actions</h3>
+                </div>
+                <div class="dash-quick-actions">
+                  <a href="shop.html" class="dash-quick-action"><i class="fas fa-store"></i> Browse Products</a>
+                  <a href="#" class="dash-quick-action" onclick="document.querySelector('[data-panel=orders]').click(); return false;"><i class="fas fa-shopping-bag"></i> My Orders</a>
+                  <a href="#" class="dash-quick-action" onclick="document.querySelector('[data-panel=wishlist]').click(); return false;"><i class="fas fa-heart"></i> Wishlist</a>
+                  <a href="contact.html" class="dash-quick-action"><i class="fas fa-headset"></i> Get Support</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-panel" id="panel-orders">
+              <div class="dash-header">
+                <div>
+                  <h2>My <span>Orders</span></h2>
+                  <p>Track and view your past orders.</p>
+                </div>
+              </div>
+              <div class="dash-card">
+                <table class="dash-table">
+                  <thead>
+                    <tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th><th>Action</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>#1042</td><td>Jun 18, 2026</td><td><span class="badge delivered">Delivered</span></td><td>$89.00</td><td><button class="btn btn-sm">View</button></td></tr>
+                    <tr><td>#1041</td><td>Jun 17, 2026</td><td><span class="badge shipped">Shipped</span></td><td>$145.00</td><td><button class="btn btn-sm">View</button></td></tr>
+                    <tr><td>#1040</td><td>Jun 16, 2026</td><td><span class="badge pending">Pending</span></td><td>$62.00</td><td><button class="btn btn-sm">View</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dash-panel" id="panel-profile">
+              <div class="dash-header">
+                <div>
+                  <h2>My <span>Profile</span></h2>
+                  <p>Manage your personal information.</p>
+                </div>
+                <button class="btn btn-primary" onclick="showToast('Profile updated successfully!', 'success')"><i class="fas fa-save"></i> Save Changes</button>
+              </div>
+              <div class="dash-card">
+                <div class="dash-profile-info">
+                  <div class="dash-profile-field">
+                    <label>Full Name</label>
+                    <p id="profileName2">Customer</p>
+                  </div>
+                  <div class="dash-profile-field">
+                    <label>Email Address</label>
+                    <p id="profileEmail2">user@example.com</p>
+                  </div>
+                  <div class="dash-profile-field">
+                    <label>Member Since</label>
+                    <p>June 2026</p>
+                  </div>
+                  <div class="dash-profile-field">
+                    <label>Account Type</label>
+                    <p>Standard</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-panel" id="panel-wishlist">
+              <div class="dash-header">
+                <div>
+                  <h2>My <span>Wishlist</span></h2>
+                  <p>Items you've saved for later.</p>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-empty">
+                  <i class="fas fa-heart"></i>
+                  <p>Your wishlist is empty. Browse products and add items you love!</p>
+                  <a href="shop.html" class="btn btn-primary mt-40" style="margin-top:16px">Browse Products</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-panel" id="panel-addresses">
+              <div class="dash-header">
+                <div>
+                  <h2>My <span>Addresses</span></h2>
+                  <p>Manage your shipping addresses.</p>
+                </div>
+                <button class="btn btn-primary" onclick="showToast('New address form opened.', 'success')"><i class="fas fa-plus"></i> Add Address</button>
+              </div>
+              <div class="dash-card">
+                <div class="dash-profile-info" style="grid-template-columns: 1fr 1fr;">
+                  <div class="dash-profile-field" style="padding:16px;border:1px solid var(--border);border-radius:var(--radius)">
+                    <label>Home</label>
+                    <p>123 Main Street, Apt 4B<br>New York, NY 10001<br>United States</p>
+                    <div style="margin-top:10px;display:flex;gap:8px">
+                      <button class="btn btn-sm btn-primary">Edit</button>
+                      <button class="btn btn-sm">Delete</button>
+                    </div>
+                  </div>
+                  <div class="dash-profile-field" style="padding:16px;border:1px solid var(--border);border-radius:var(--radius)">
+                    <label>Office</label>
+                    <p>456 Business Ave, Suite 200<br>New York, NY 10002<br>United States</p>
+                    <div style="margin-top:10px;display:flex;gap:8px">
+                      <button class="btn btn-sm btn-primary">Edit</button>
+                      <button class="btn btn-sm">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-panel" id="panel-myreviews">
+              <div class="dash-header">
+                <div>
+                  <h2>My <span>Reviews</span></h2>
+                  <p>Reviews you've written for products.</p>
+                </div>
+              </div>
+              <div class="dash-card">
+                <table class="dash-table">
+                  <thead>
+                    <tr><th>Product</th><th>Rating</th><th>Review</th><th>Date</th><th>Action</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Stoneware Mug</td><td><span style="color:var(--warning)"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span></td><td>Absolutely love this mug!</td><td>Jun 10, 2026</td><td><button class="btn btn-sm">Edit</button></td></tr>
+                    <tr><td>Cotton Scarf</td><td><span style="color:var(--warning)"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span></td><td>Great quality and soft.</td><td>May 28, 2026</td><td><button class="btn btn-sm">Edit</button></td></tr>
+                    <tr><td>Wooden Bowl</td><td><span style="color:var(--warning)"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span></td><td>Beautiful craftsmanship!</td><td>May 15, 2026</td><td><button class="btn btn-sm">Edit</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>

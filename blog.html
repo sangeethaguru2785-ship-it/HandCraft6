@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="images/logo.webp" alt="Stackly" class="logo-img"></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" title="Login"><i class="fas fa-user"></i></a>
+        <a href="register.html" title="Register"><i class="fas fa-user-plus"></i></a>
+        <a href="#" class="cart-icon-link" title="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h2>Shopping Bag <span id="cartDrawerCount">0</span></h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-drawer-items" id="cartDrawerItems"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-drawer-total"><h3>Total</h3><span id="cartDrawerTotal">$0.00</span></div>
+      <a href="cart.html" class="btn btn-primary">View Cart & Checkout</a>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-bg"><img src="images/blogbg.webp" alt=""></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <h1>Our <span>Journal</span></h1>
+      <p>Stories, tips, and inspiration from the artisan world</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Blog</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Featured -->
+      <article class="featured-post animate-on-scroll">
+        <div class="featured-image"><img src="images/hc2.webp" alt="Artisan at pottery wheel" loading="lazy"></div>
+        <div class="featured-content">
+          <span class="section-label">Featured Story</span>
+          <h2>The Art of Wheel-Thrown Pottery: A Beginner's Guide</h2>
+          <div class="blog-meta"><span><i class="far fa-calendar"></i> June 15, 2024</span><span><i class="far fa-user"></i> By Elena Rodriguez</span><span><i class="far fa-comment"></i> 8 Comments</span></div>
+          <p>Discover the meditative process of creating pottery on the wheel. From centering the clay to shaping your first bowl, we walk you through everything you need to know about this ancient craft that has captured the hearts of makers for centuries.</p>
+          <p>Working with clay is a deeply grounding experience. The feeling of wet earth spinning beneath your hands, the focus required to center a lump of clay, and the joy of opening a kiln to reveal your finished pieces — there's nothing quite like it.</p>
+          <a href="404.html" class="btn btn-primary">Read Full Article <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <!-- Blog Grid -->
+      <h2 class="section-title animate-on-scroll" style="margin-top:60px">More <span>Articles</span></h2>
+      <div class="blog-grid">
+        <article class="blog-card animate-on-scroll">
+          <div class="blog-image"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400" alt="Natural dyes" loading="lazy"><span class="blog-category">Sustainability</span></div>
+          <div class="blog-content">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> Jun 8, 2024</span><span><i class="far fa-comment"></i> 12</span></div>
+            <h3>Natural Dyeing 101: How Artisans Create Color from Nature</h3>
+            <p>Explore the ancient art of natural dyeing using plants, minerals, and insects to create stunning, eco-friendly colors.</p>
+            <a href="404.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card animate-on-scroll delay-1">
+          <div class="blog-image"><img src="images/woodcarving.webp" alt="Woodcarving" loading="lazy"><span class="blog-category">Woodwork</span></div>
+          <div class="blog-content">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> May 28, 2024</span><span><i class="far fa-comment"></i> 5</span></div>
+            <h3>From Tree to Treasure: The Journey of a Hand-Carved Bowl</h3>
+            <p>Follow a single piece of wood as it transforms into a beautiful, functional work of art through skill and patience.</p>
+            <a href="404.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card animate-on-scroll delay-2">
+          <div class="blog-image"><img src="images/jewelrymaking.webp" alt="Jewelry making" loading="lazy"><span class="blog-category">Jewelry</span></div>
+          <div class="blog-content">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> May 20, 2024</span><span><i class="far fa-comment"></i> 9</span></div>
+            <h3>The Timeless Appeal of Handmade Jewelry: Why Unique Matters</h3>
+            <p>In a world of mass production, discover why handmade jewelry pieces are more special than ever before.</p>
+            <a href="404.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card animate-on-scroll delay-3">
+          <div class="blog-image"><img src="images/textileweaving.webp" alt="Textile weaving" loading="lazy"><span class="blog-category">Textiles</span></div>
+          <div class="blog-content">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> May 12, 2024</span><span><i class="far fa-comment"></i> 15</span></div>
+            <h3>Weaving Stories: The Rich History of Textile Crafts Worldwide</h3>
+            <p>From Peruvian backstrap looms to Indian block printing, explore the diverse world of textile craftsmanship.</p>
+            <a href="404.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card animate-on-scroll delay-4">
+          <div class="blog-image"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=400" alt="Pottery" loading="lazy"><span class="blog-category">Pottery</span></div>
+          <div class="blog-content">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> May 5, 2024</span><span><i class="far fa-comment"></i> 21</span></div>
+            <h3>5 Pottery Glazing Techniques Every Beginner Should Know</h3>
+            <p>Master the basics of ceramic glazing with these five essential techniques used by professional potters.</p>
+            <a href="404.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card animate-on-scroll delay-5">
+          <div class="blog-image"><img src="images/artsiancommunity.webp" alt="Artisan community" loading="lazy"><span class="blog-category">Community</span></div>
+          <div class="blog-content">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> Apr 22, 2024</span><span><i class="far fa-comment"></i> 6</span></div>
+            <h3>Meet the Artisans: Behind the Scenes with Our Maker Community</h3>
+            <p>Get to know the talented individuals behind the products you love. Their stories will inspire you.</p>
+            <a href="404.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination animate-on-scroll">
+        <a href="#" class="active">1</a>
+        <a href="404.html">2</a>
+        <a href="404.html">3</a>
+        <a href="404.html"><i class="fas fa-chevron-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-content animate-on-scroll">
+        <h2>Never Miss a <span>Story</span></h2>
+        <p>Subscribe to get artisan stories, tips, and exclusive offers in your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-group">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="images/logo.webp" alt="Stackly" class="footer-logo-img"></a>
+          <p>Celebrating handmade craftsmanship since 2024. We connect you with talented artisans from around the world.</p>
+          <div class="footer-social">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="shop.html?category=Pottery">Pottery</a></li>
+            <li><a href="shop.html?category=Jewelry">Jewelry</a></li>
+            <li><a href="shop.html?category=Textiles">Textiles</a></li>
+            <li><a href="shop.html?category=Woodwork">Woodwork</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="contact.html#faq">FAQ</a></li>
+            <li><a href="404.html">Shipping Info</a></li>
+            <li><a href="404.html">Returns</a></li>
+            <li><a href="404.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-envelope"></i> hello@stackly.com</li>
+            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Artisan Lane, NYC</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Stackly. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

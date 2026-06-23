@@ -1,0 +1,208 @@
+/* ===== CART PAGE ===== */
+.cart-page-content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: start;
+}
+
+.cart-empty-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cart-empty-state i {
+  font-size: 4rem;
+  color: var(--border);
+  margin-bottom: 20px;
+}
+
+.cart-empty-state h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.cart-empty-state p {
+  color: var(--text-light);
+  margin-bottom: 25px;
+}
+
+/* ===== TABLE ===== */
+.cart-table-wrapper {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table thead {
+  background: var(--bg);
+}
+
+.cart-table th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+}
+
+.cart-table td {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.cart-table tr:last-child td { border-bottom: none; }
+
+.cart-table td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-table td img {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.cart-table td:first-child span {
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.cart-table .qty-control {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cart-table .qty-control button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--bg);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cart-table .qty-control button:hover { background: var(--primary-light); color: var(--primary); }
+
+.cart-table .qty-control span {
+  width: 40px;
+  text-align: center;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.5;
+  transition: var(--transition);
+}
+
+.remove-btn:hover { opacity: 1; }
+
+/* ===== SUMMARY ===== */
+.cart-summary {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 30px;
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 100px;
+}
+
+.cart-summary h2 {
+  font-size: 1.3rem;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+.summary-row span:last-child { font-weight: 500; color: var(--text); }
+
+.summary-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+  padding: 0;
+}
+
+.summary-total {
+  font-size: 1.15rem;
+  margin-bottom: 24px;
+}
+
+.summary-total span:first-child { font-weight: 600; color: var(--secondary); }
+.summary-total span:last-child {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.continue-shopping {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.92rem;
+  color: var(--text-light);
+}
+
+.continue-shopping:hover { color: var(--primary); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .cart-page-content { grid-template-columns: 1fr; }
+  .cart-summary { position: static; }
+}
+
+@media (max-width: 768px) {
+  .cart-table thead { display: none; }
+  .cart-table tr {
+    display: block;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border: none;
+  }
+  .cart-table td:first-child { display: flex; }
+  .cart-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+  .cart-table td img { width: 60px; height: 60px; }
+}
